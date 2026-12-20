@@ -1,0 +1,40 @@
+# 1. 秘密情報・環境変数・設定ファイル
+config.js
+config.local.js
+.env
+.env.*
+credentials.json
+token.json
+.clasp.json
+.claspignore
+
+# 2. AI対話生ログ・アシスタントメタデータ
+conversation_log*
+*.jsonl
+brain/
+.gemini/
+.agents/
+
+# 3. 実業務データ・個人情報・ログファイル
+*.csv
+!sample_*.csv
+*.xlsx
+*.xls
+*.tsv
+*.pdf
+*.log
+
+# 4. Google Drive shortcuts / sync files
+*.gshortcut
+*.gdoc
+*.gsheet
+*.gslides
+*.gform
+
+# 5. OS・エディタ一時ファイル
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*~
+node_modules/

@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Gemini Voice Studio Web</title>
+  <!-- Google Fonts: Outfit & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --secondary: #06b6d4;
+      --accent: #10b981;
+      --bg-base: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    /* ヘッダー */
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 1.6rem;
+      background: rgba(255, 255, 255, 0.15);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .brand-text h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text p {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* メインコンテナ */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* バッジ */
+    .feature-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* ナビゲーションタブ */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .nav-tab {
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--card-bg);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* カード */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* 検索バー */
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .refresh-btn {
+      padding: 0 14px;
+      background: #f1f5f9;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-sub);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* ファイル一覧リスト */
+    .file-list {
+      max-height: 280px;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: #fafafa;
+    }
+
+    .file-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .file-item:last-child {
+      border-bottom: none;
+    }
+
+    .file-item:hover, .file-item.selected {
+      background: var(--primary-light);
+    }
+
+    .file-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .file-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .file-meta {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      display: flex;
+      gap: 8px;
+    }
+
+    .file-check {
+      font-size: 1.2rem;
+      color: var(--primary);
+      opacity: 0;
+      margin-left: 10px;
+    }
+
+    .file-item.selected .file-check {
+      opacity: 1;
+    }
+
+    .file-empty {
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* アップロードエリア */
+    .upload-dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 28px 16px;
+      text-align: center;
+      background: #fafafa;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .upload-dropzone:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .upload-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .upload-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .upload-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* アコーディオン・オプション */
+    .options-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .options-content {
+      display: none;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .options-content.show {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* 実行ボタン */
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    }
+
+    .submit-btn:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* 進捗インジケーター */
+    .progress-box {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      margin-top: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-box.show {
+      display: block;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #e0e7ff;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .progress-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .progress-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* 結果表示エリア */
+    .results-container {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .results-container.show {
+      display: block;
+    }
+
+    .result-tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 12px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .result-tab {
+      padding: 8px 14px;
+      border: none;
+      background: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      white-space: nowrap;
+    }
+
+    .result-tab.active {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      background: var(--primary-light);
+    }
+
+    .result-content-box {
+      position: relative;
+    }
+
+    .result-text {
+      width: 100%;
+      min-height: 240px;
+      max-height: 400px;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+
+    /* モーダル */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 100;
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🎙️</div>
+        <div class="brand-text">
+          <h1>Gemini Voice Studio</h1>
+          <p>長時間 音声・動画 文字起こし＆AI議事録</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnOpenSettings" title="APIキー設定">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main>
+    <!-- 特徴バッジ -->
+    <div class="feature-badge">
+      <span>☁️</span>
+      <span>Google Drive のファイルは再アップロード不要 (通信量 0MB)</span>
+    </div>
+
+    <!-- ソース切り替えタブ -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tabDrive" onclick="switchSourceTab('drive')">📁 Google Drive から選択</button>
+      <button class="nav-tab" id="tabUpload" onclick="switchSourceTab('upload')">📤 端末からアップロード</button>
+    </div>
+
+    <!-- 1. Google Drive ファイル選択セクション -->
+    <div id="sectionDrive" class="card">
+      <div class="card-title">
+        <span>📁 Google Drive 内の音声・動画</span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="inputSearch" class="search-input" placeholder="ファイル名で検索...">
+        <button class="refresh-btn" onclick="loadDriveFiles()">更新</button>
+      </div>
+
+      <div class="file-list" id="driveFileList">
+        <div class="file-empty">ファイルを読み込み中...</div>
+      </div>
+    </div>
+
+    <!-- 2. 端末からのアップロードセクション -->
+    <div id="sectionUpload" class="card" style="display: none;">
+      <div class="card-title">
+        <span>📤 スマホ内のファイルを選択</span>
+      </div>
+      <div class="upload-dropzone" onclick="document.getElementById('fileInput').click()">
+        <div class="upload-icon">📂</div>
+        <div class="upload-text">タップして音声・動画を選択</div>
+        <div class="upload-sub">.mp3 / .m4a / .wav / .mp4 など</div>
+      </div>
+      <input type="file" id="fileInput" accept="audio/*,video/*,.mp3,.m4a,.wav,.mp4,.mov" style="display: none;" onchange="handleFileSelected(event)">
+      <div id="selectedUploadInfo" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600; color: var(--primary);"></div>
+    </div>
+
+    <!-- 3. 詳細設定アコーディオン -->
+    <div class="card">
+      <button class="options-toggle" onclick="toggleOptions()">
+        <span>⚙️ 解析 ＆ 議事録オプション</span>
+        <span id="optionsArrow">▼</span>
+      </button>
+
+      <div class="options-content" id="optionsContent">
+        <div class="form-group">
+          <label class="form-label">解析モデル</label>
+          <select id="selectModel" class="form-select">
+            <option value="gemini-3.1-pro-preview" selected>gemini-3.1-pro-preview (👑 最高精度Proプレビュー・推奨)</option>
+            <option value="gemini-pro-latest">gemini-pro-latest (👑 最高精度AI・長尺議事録特化)</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash (⚡ 最新安定Flash・高速＆高精度)</option>
+            <option value="gemini-flash-latest">gemini-flash-latest (⚡ 超高速・最安値 数円)</option>
+          </select>
+        </div>
+
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="chkSummary" checked>
+            <span>📋 スマート議事録（決定事項・ToDo表・目次）を生成</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="chkDiarization" checked>
+            <span>🗣️ 話者分離（話者A/Bの識別）を行う</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="chkFillers" checked>
+            <span>🧹 フィラー（えー、あの等）を自然に除去</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">💡 専門用語・固有名詞（任意）</label>
+          <textarea id="txtInstructions" class="form-textarea" rows="2" placeholder="例: 生涯学習課、山田課長、KiriPlayPark など"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 実行ボタン -->
+    <button id="btnSubmit" class="submit-btn" onclick="startTranscribe()">
+      <span>🚀 Gemini で文字起こし・議事録作成を開始</span>
+    </button>
+
+    <!-- 進捗バー -->
+    <div class="progress-box" id="progressBox">
+      <div class="spinner"></div>
+      <div class="progress-text" id="progressStatus">Gemini AI で解析中...</div>
+      <div class="progress-sub">Google Drive 上のファイルを直接処理しています</div>
+    </div>
+
+    <!-- エラー・対処案内ボックス -->
+    <div id="errorGuideBox" style="display:none; background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; border-radius:12px; padding:14px; margin-bottom:14px; font-size:0.84rem; line-height:1.55; white-space:pre-wrap;"></div>
+
+    <!-- 結果表示エリア -->
+    <div class="results-container" id="resultsContainer">
+      <div class="card">
+        <div class="card-title">
+          <span>📋 生成結果</span>
+          <span id="savedBadge" style="margin-left: auto; font-size: 0.72rem; color: #16a34a; font-weight: normal;">💾 Google Drive に自動保存済</span>
+        </div>
+
+        <div class="result-tabs">
+          <button class="result-tab active" id="tabResMinutes" onclick="switchResultTab('minutes')">📋 議事録</button>
+          <button class="result-tab" id="tabResTranscript" onclick="switchResultTab('transcript')">🎙️ 完全文字起こし</button>
+          <button class="result-tab" id="tabResClean" onclick="switchResultTab('clean')">📄 読みやすい整文</button>
+        </div>
+
+        <div class="result-content-box">
+          <button class="copy-btn" onclick="copyCurrentResult()">📋 コピー</button>
+          <textarea id="resultViewer" class="result-text" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- API キー設定モーダル -->
+  <div class="modal-backdrop" id="modalSettings">
+    <div class="modal-card">
+      <div class="modal-title">⚙️ Gemini API キー設定</div>
+      <p style="font-size: 0.78rem; color: var(--text-sub); margin-bottom: 12px;">
+        Google AI Studio (aistudio.google.com) で取得した API キーを入力してください。
+      </p>
+
+      <div class="form-group">
+        <label class="form-label">API Key:</label>
+        <input type="password" id="inputApiKey" class="search-input" style="width: 100%;" placeholder="AIzaSy...">
+      </div>
+
+      <div id="apiTestStatus" style="font-size: 0.78rem; margin-bottom: 10px;"></div>
+
+      <div class="modal-actions">
+        <button class="refresh-btn" onclick="testApiKey()">⚡ 接続テスト</button>
+        <button class="refresh-btn" onclick="closeSettingsModal()">キャンセル</button>
+        <button class="submit-btn" style="width: auto; padding: 10px 18px; font-size: 0.88rem;" onclick="saveApiKey()">💾 保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 状態管理
+    let currentSource = 'drive';
+    let selectedDriveFile = null;
+    let selectedLocalFile = null;
+    let driveFilesData = [];
+    let generatedResults = { minutes: '', transcript: '', cleanText: '' };
+    let currentResultTab = 'minutes';
+
+    // 初期化
+    window.onload = function() {
+      loadDriveFiles();
+    };
+
+    // タブ切り替え (Drive / Upload)
+    function switchSourceTab(source) {
+      currentSource = source;
+      document.getElementById('tabDrive').classList.toggle('active', source === 'drive');
+      document.getElementById('tabUpload').classList.toggle('active', source === 'upload');
+      document.getElementById('sectionDrive').style.display = source === 'drive' ? 'block' : 'none';
+      document.getElementById('sectionUpload').style.display = source === 'upload' ? 'block' : 'none';
+    }
+
+    // Google Drive ファイル一覧取得
+    function loadDriveFiles() {
+      const listEl = document.getElementById('driveFileList');
+      const searchVal = document.getElementById('inputSearch').value;
+      listEl.innerHTML = '<div class="file-empty">Google Drive 内を検索中...</div>';
+
+      google.script.run
+        .withSuccessHandler(function(files) {
+          driveFilesData = files || [];
+          renderDriveFileList(driveFilesData);
+        })
+        .withFailureHandler(function(err) {
+          listEl.innerHTML = `<div class="file-empty" style="color: #dc2626;">エラー: ${err.message}</div>`;
+        })
+        .getDriveMediaFiles(searchVal);
+    }
+
+    // ファイル一覧レンダリング
+    function renderDriveFileList(files) {
+      const listEl = document.getElementById('driveFileList');
+      if (!files || files.length === 0) {
+        listEl.innerHTML = '<div class="file-empty">対象の音声・動画ファイルが見つかりません。</div>';
+        return;
+      }
+
+      if (files.length === 1 && !selectedDriveFile) {
+        selectedDriveFile = files[0];
+      }
+
+      listEl.innerHTML = files.map(f => `
+        <div class="file-item ${selectedDriveFile && selectedDriveFile.id === f.id ? 'selected' : ''}" onclick="selectDriveFile('${f.id}')">
+          <div class="file-info">
+            <div class="file-name">${escapeHtml(f.name)}</div>
+            <div class="file-meta">
+              <span>📁 ${escapeHtml(f.folderName)}</span>
+              <span>💾 ${f.size}</span>
+              <span>🕒 ${f.updated}</span>
+            </div>
+          </div>
+          <div class="file-check">✓</div>
+        </div>
+      `).join('');
+    }
+
+    // ファイル選択
+    function selectDriveFile(fileId) {
+      selectedDriveFile = driveFilesData.find(f => f.id === fileId);
+      renderDriveFileList(driveFilesData);
+    }
+
+    // 端末ファイル選択
+    function handleFileSelected(event) {
+      const file = event.target.files[0];
+      if (file) {
+        selectedLocalFile = file;
+        const mb = (file.size / (1024 * 1024)).toFixed(1);
+        document.getElementById('selectedUploadInfo').innerText = `選択中: ${file.name} (${mb} MB)`;
+      }
+    }
+
+    // オプション展開トグル
+    function toggleOptions() {
+      const content = document.getElementById('optionsContent');
+      const arrow = document.getElementById('optionsArrow');
+      const isShow = content.classList.toggle('show');
+      arrow.innerText = isShow ? '▲' : '▼';
+    }
+
+    // 文字起こし開始
+    function startTranscribe() {
+      const options = {
+        modelName: document.getElementById('selectModel').value,
+        includeSummary: document.getElementById('chkSummary').checked,
+        speakerDiarization: document.getElementById('chkDiarization').checked,
+        filterFillers: document.getElementById('chkFillers').checked,
+        customInstructions: document.getElementById('txtInstructions').value
+      };
+
+      const errBox = document.getElementById('errorGuideBox');
+      if (errBox) {
+        errBox.style.display = 'none';
+        errBox.innerText = '';
+      }
+
+      if (currentSource === 'drive') {
+        if (!selectedDriveFile) {
+          alert('Google Drive からファイルを選択してください。');
+          return;
+        }
+        const sizeBytes = Number(selectedDriveFile.sizeBytes || 0);
+        if (sizeBytes > 35 * 1024 * 1024) {
+          setProcessing(true, `大容量 (${selectedDriveFile.size}) のため 16MB分割＋3段階リレーを開始します...`);
+          google.script.run
+            .withSuccessHandler((res) => {
+              if (res && res.success && res.jobId) {
+                pollRelayJob(res.jobId);
+              } else {
+                handleTranscribeError(new Error('リレージョブの開始に失敗しました。'));
+              }
+            })
+            .withFailureHandler(handleTranscribeError)
+            .startRelayJob(selectedDriveFile.id, options, null);
+          return;
+        }
+
+        setProcessing(true, `「${selectedDriveFile.name}」を Gemini で解析中...`);
+
+        google.script.run
+          .withSuccessHandler(handleTranscribeSuccess)
+          .withFailureHandler(handleTranscribeError)
+          .transcribeDriveFile(selectedDriveFile.id, options);
+
+      } else {
+        if (!selectedLocalFile) {
+          alert('端末から音声・動画ファイルを選択してください。');
+          return;
+        }
+        setProcessing(true, `「${selectedLocalFile.name}」を送信中...`);
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const base64 = e.target.result.split(',')[1];
+          setProcessing(true, 'Google Drive 保存 & Gemini 解析中...');
+
+          google.script.run
+            .withSuccessHandler(handleTranscribeSuccess)
+            .withFailureHandler(handleTranscribeError)
+            .uploadAndTranscribe(base64, selectedLocalFile.name, selectedLocalFile.type || 'audio/mp3', options);
+        };
+        reader.readAsDataURL(selectedLocalFile);
+      }
+    }
+
+    // 成功ハンドラ
+    function handleTranscribeSuccess(res) {
+      setProcessing(false);
+      if (res && res.results) {
+        generatedResults = res.results;
+        document.getElementById('resultsContainer').classList.add('show');
+        switchResultTab(generatedResults.minutes ? 'minutes' : 'transcript');
+        document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        alert('解析結果の取得に失敗しました。');
+      }
+    }
+
+    let relayPollTimer = null;
+
+    function pollRelayJob(jobId) {
+      clearTimeout(relayPollTimer);
+      google.script.run
+        .withSuccessHandler((status) => {
+          if (!status || !status.found) {
+            handleTranscribeError(new Error('リレージョブの状態が見つかりませんでした。'));
+            return;
+          }
+          if (status.progressText) {
+            setProcessing(true, status.progressText);
+          }
+          if (status.stage === 'DONE') {
+            handleTranscribeSuccess({ success: true, results: status.results || {} });
+          } else if (status.stage === 'ERROR') {
+            handleTranscribeError(new Error(status.errorMessage || 'リレー処理中にエラーが発生しました。'));
+          } else {
+            relayPollTimer = setTimeout(() => pollRelayJob(jobId), 5000);
+          }
+        })
+        .withFailureHandler((err) => {
+          setProcessing(true, `進捗確認を再試行中... (${err.message})`);
+          relayPollTimer = setTimeout(() => pollRelayJob(jobId), 7000);
+        })
+        .getRelayJobStatus(jobId);
+    }
+
+    // エラーハンドラ
+    function handleTranscribeError(err) {
+      clearTimeout(relayPollTimer);
+      setProcessing(false);
+      const rawMsg = (err && err.message) ? err.message : String(err || '不明なエラー');
+      const errBox = document.getElementById('errorGuideBox');
+      let displayMsg = rawMsg;
+      if (rawMsg.indexOf('Windows PC版') === -1) {
+        displayMsg +=
+          '\n\n【長時間・大容量時の対処 (Windows PC版)】\n' +
+          '・アプリ名: Gemini Voice Studio Pro（gemini_audio_transcriber）\n' +
+          '・操作方法: gemini_audio_transcriber.bat を起動し、「Google Drive」または「ファイル追加」から対象ファイルを選択して実行してください（6分制限・50MB制限なしで処理できます）。';
+      }
+      if (errBox) {
+        errBox.innerText = displayMsg;
+        errBox.style.display = 'block';
+        errBox.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        alert(displayMsg);
+      }
+    }
+
+    // 結果タブ切り替え
+    function switchResultTab(tabName) {
+      currentResultTab = tabName;
+      document.getElementById('tabResMinutes').classList.toggle('active', tabName === 'minutes');
+      document.getElementById('tabResTranscript').classList.toggle('active', tabName === 'transcript');
+      document.getElementById('tabResClean').classList.toggle('active', tabName === 'clean');
+
+      const viewer = document.getElementById('resultViewer');
+      if (tabName === 'minutes') {
+        viewer.value = generatedResults.minutes || '（議事録データなし）';
+      } else if (tabName === 'transcript') {
+        viewer.value = generatedResults.transcript || '（文字起こしデータなし）';
+      } else {
+        viewer.value = generatedResults.cleanText || '（整文データなし）';
+      }
+    }
+
+    // コピー
+    function copyCurrentResult() {
+      const viewer = document.getElementById('resultViewer');
+      if (viewer && viewer.value) {
+        navigator.clipboard.writeText(viewer.value)
+          .then(() => alert('クリップボードにコピーしました！'))
+          .catch(() => alert('コピーに失敗しました。テキストを選択して手動でコピーしてください。'));
+      }
+    }
+
+    // 処理中 UI 切り替え
+    function setProcessing(isProcessing, statusText) {
+      const btn = document.getElementById('btnSubmit');
+      const box = document.getElementById('progressBox');
+      const txt = document.getElementById('progressStatus');
+
+      btn.disabled = isProcessing;
+      box.classList.toggle('show', isProcessing);
+      if (statusText) {
+        txt.innerText = statusText;
+      }
+    }
+
+    // 設定モーダル
+    document.getElementById('btnOpenSettings').onclick = function() {
+      document.getElementById('modalSettings').classList.add('show');
+      document.getElementById('apiTestStatus').innerText = '';
+    };
+
+    function closeSettingsModal() {
+      document.getElementById('modalSettings').classList.remove('show');
+    }
+
+    function testApiKey() {
+      const k = document.getElementById('inputApiKey').value;
+      const statusEl = document.getElementById('apiTestStatus');
+      statusEl.innerHTML = '<span style="color: #475569;">テスト中...</span>';
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (res.success) {
+            statusEl.innerHTML = `<span style="color: #16a34a;">✅ ${res.message}</span>`;
+          } else {
+            statusEl.innerHTML = `<span style="color: #dc2626;">❌ ${res.message}</span>`;
+          }
+        })
+        .withFailureHandler(function(err) {
+          statusEl.innerHTML = `<span style="color: #dc2626;">❌ 通信エラー: ${err.message}</span>`;
+        })
+        .testApiKey(k);
+    }
+
+    function saveApiKey() {
+      const k = document.getElementById('inputApiKey').value;
+      if (!k.trim()) {
+        alert('APIキーを入力してください。');
+        return;
+      }
+      google.script.run
+        .withSuccessHandler(function(res) {
+          alert('APIキーを保存しました！');
+          closeSettingsModal();
+        })
+        .withFailureHandler(function(err) {
+          alert(`保存エラー: ${err.message}`);
+        })
+        .saveApiKey(k);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
